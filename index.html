@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chupa Cabraz Billionaires - Ikimina Group Savings</title>
+    <!-- Tailwind CSS for modern layout -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for Uplus-style intuitive icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .emerald-theme { background-color: #114B3E; }
+        .emerald-text { color: #114B3E; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans">
+
+    <!-- Top Navigation (Inspired by Uplus) -->
+    <nav class="emerald-theme text-white sticky top-0 z-50 shadow-md px-6 py-4 flex justify-between items-center">
+        <div class="flex items-center space-x-3">
+            <div class="bg-white text-[#114B3E] p-2 rounded-full font-bold text-xl h-10 w-10 flex items-center justify-center shadow">
+                CC
+            </div>
+            <div>
+                <span class="font-bold text-lg block tracking-wide">Chupa Cabraz Billionaires</span>
+                <span class="text-xs text-emerald-200"><i class="fa-solid fa-layer-group mr-1"></i> Ikimina Digital Wallet</span>
+            </div>
+        </div>
+        <div class="hidden md:flex space-x-6 text-sm font-medium">
+            <a href="#dashboard" class="hover:text-emerald-300 transition"><i class="fa-solid fa-chart-pie mr-1"></i> Dashboard</a>
+            <a href="#ledger" class="hover:text-emerald-300 transition"><i class="fa-solid fa-list-check mr-1"></i> Group Ledger</a>
+            <a href="#rules" class="hover:text-emerald-300 transition"><i class="fa-solid fa-gavel mr-1"></i> Constitution Rules</a>
+        </div>
+        <div class="flex items-center space-x-2 bg-emerald-800 px-3 py-1.5 rounded-lg text-xs font-mono shadow-inner border border-emerald-700">
+            <span class="text-emerald-300">USSD:</span>
+            <span class="font-bold text-white">*528#</span>
+        </div>
+    </nav>
+
+    <!-- App Container -->
+    <main class="max-w-7xl mx-auto p-4 md:p-6 space-y-6">
+
+        <!-- SECTION 1: METRICS DASHBOARD -->
+        <section id="dashboard" class="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <!-- Global Pool Card -->
+            <div class="bg-white p-5 rounded-2xl shadow-sm border border-gray-100 flex items-center justify-between">
+                <div>
+                    <p class="text-xs font-semibold uppercase tracking-wider text-gray-400">Total Group Savings</p>
+                    <h3 class="text-2xl font-bold text-gray-900 mt-1" id="totalSavings">RWF 1,250,000</h3>
+                    <span class="text-xs text-emerald-600 font-medium"><i class="fa-solid fa-arrow-up mr-1"></i>+12% This Cycle</span>
+                </div>
+                <div class="p-4 bg-emerald-50 rounded-2xl text-[#114B3E] text-2xl"><i class="fa-solid fa-vault"></i></div>
+            </div>
+
+            <!-- Active Loans Card -->
+            <div class="bg-white p-5 rounded-2xl shadow-sm border border-gray-100 flex items-center justify-between">
+                <div>
+                    <p class="text-xs font-semibold uppercase tracking-wider text-gray-400">Outstanding Loans</p>
+                    <h3 class="text-2xl font-bold text-gray-900 mt-1" id="totalLoans">RWF 420,000</h3>
+                    <span class="text-xs text-amber-600 font-medium"><i class="fa-solid fa-clock mr-1"></i>3 Active Loans</span>
+                </div>
+                <div class="p-4 bg-amber-50 rounded-2xl text-amber-600 text-2xl"><i class="fa-solid fa-hand-holding-dollar"></i></div>
+            </div>
+
+            <!-- Total Interest Accumulated -->
+            <div class="bg-white p-5 rounded-2xl shadow-sm border border-gray-100 flex items-center justify-between">
+                <div>
+                    <p class="text-xs font-semibold uppercase tracking-wider text-gray-400">Accumulated Dividends (5%)</p>
+                    <h3 class="text-2xl font-bold text-gray-900 mt-1" id="totalInterest">RWF 21,000</h3>
+                    <span class="text-xs text-blue-600 font-medium"><i class="fa-solid fa-rotate mr-1"></i>To share at cycle end</span>
+                </div>
+                <div class="p-4 bg-blue-50 rounded-2xl text-blue-600 text-2xl"><i class="fa-solid fa-chart-line"></i></div>
+            </div>
+
+            <!-- Quick Action Shortcuts -->
+            <div class="bg-[#114B3E] p-4 rounded-2xl shadow-sm text-white flex flex-col justify-between">
+                <p class="text-xs font-medium text-emerald-200">Quick Interoperable Actions</p>
+                <div class="grid grid-cols-2 gap-2 mt-2">
+                    <button onclick="openModal('deposit')" class="bg-emerald-700 hover:bg-emerald-600 text-xs py-2 px-3 rounded-xl font-medium transition flex items-center justify-center"><i class="fa-solid fa-plus-circle mr-1.5"></i> Deposit</button>
+                    <button onclick="openModal('loan')" class="bg-white text-[#114B3E] hover:bg-emerald-50 text-xs py-2 px-3 rounded-xl font-medium transition flex items-center justify-center"><i class="fa-solid fa-handshake mr-1.5"></i> Request Loan</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: INTERACTIVE UTILITIES & CORE RULES -->
+        <section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            
+            <!-- Quick Simulator Sidebar -->
+            <div class="bg-white p-5 rounded-2xl shadow-sm border border-gray-100 space-y-4">
+                <h4 class="font-bold text-gray-900 flex items-center"><i class="fa-solid fa-calculator text-[#114B3E] mr-2"></i> 5% Loan Interest Estimator</h4>
+                <div class="space-y-3 text-sm">
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-500 mb-1">Principal Amount (RWF)</label>
+                        <input type="number" id="calcAmount" placeholder="e.g. 100000" oninput="calculatePreview()" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3 py-2.5 outline-none focus:border-[#114B3E] transition">
+                    </div>
+                    <div class="bg-gray-50 p-3 rounded-xl space-y-2 border border-dashed border-gray-200 text-xs font-mono">
+                        <div class="flex justify-between text-gray-600"><span>Flat Interest Rate:</span><span class="font-bold text-gray-900">5.00%</span></div>
+                        <div class="flex justify-between text-gray-600"><span>Interest Charged:</span><span class="font-bold text-amber-600" id="previewInterest">RWF 0</span></div>
+                        <hr class="border-gray-200">
+                        <div class="flex justify-between text-sm text-gray-900 font-bold"><span>Total Repayment Due:</span><span class="text-[#114B3E]" id="previewTotal">RWF 0</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Constitutional Rules / Governance Frame (Like Uplus rule book) -->
+            <div id="rules" class="bg-white p-5 rounded-2xl shadow-sm border border-gray-100 lg:col-span-2 space-y-3">
+                <div class="flex justify-between items-center">
+                    <h4 class="font-bold text-gray-900 flex items-center"><i class="fa-solid fa-gavel text-[#114B3E] mr-2"></i> Ikimina Smart Rules & Bylaws</h4>
+                    <span class="bg-emerald-50 text-[#114B3E] font-medium text-xs px-2.5 py-1 rounded-full"><i class="fa-solid fa-shield-halved mr-1"></i> Multi-Sig Approved</span>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs text-gray-600">
+                    <div class="p-3 bg-gray-50 rounded-xl border border-gray-100">
+                        <p class="font-semibold text-gray-900 mb-1"><i class="fa-solid fa-calendar-day mr-1 text-emerald-700"></i> Contributions Interval</p>
+                        Every member must contribute a minimum of RWF 20,000 weekly. Contributions are locked dynamically until the end of the 12-month calendar cycle.
+                    </div>
+                    <div class="p-3 bg-gray-50 rounded-xl border border-gray-100">
+                        <p class="font-semibold text-gray-900 mb-1"><i class="fa-solid fa-percent mr-1 text-amber-600"></i> 5% Fixed Interest Borrowing</p>
+                        Loans issued carry a mandatory 5% simple flat interest. All accumulated group interest collected is re-distributed as dividends proportionally at year-end.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: TRANSACTION LEDGER & BOOK-KEEPING -->
+        <section id="ledger" class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+            <div class="p-5 border-b border-gray-100 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+                <div>
+                    <h4 class="font-bold text-gray-900 text-lg">Live Auditable Transaction Ledger</h4>
+                    <p class="text-xs text-gray-400">Real-time immutable transparency logs for all group actions.</p>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <span class="text-xs font-semibold text-gray-400">Filter By Month:</span>
+                    <select id="monthFilter" onchange="filterLedger()" class="bg-gray-50 text-xs border border-gray-200 rounded-lg px-2.5 py-1.5 font-medium outline-none text-gray-700">
+                        <option value="All">All Months</option>
+                        <option value="January">January</option>
+                        <option value="February">February</option>
+                        <option value="June">June</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-gray-50 text-gray-400 font-semibold text-xs tracking-wider uppercase border-b border-gray-100">
+                            <th class="py-3 px-5">Date</th>
+                            <th class="py-3 px-5">Month</th>
+                            <th class="py-3 px-5">Member Name</th>
+                            <th class="py-3 px-5">Transaction Type</th>
+                            <th class="py-3 px-5 text-right">Amount</th>
+                            <th class="py-3 px-5 text-center">Interest</th>
+                            <th class="py-3 px-5 text-right">Total Due</th>
+                            <th class="py-3 px-5 text-right">Action Log Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ledgerBody" class="divide-y divide-gray-100 text-sm font-medium">
+                        <!-- Standard Row 1 -->
+                        <tr class="ledger-row" data-month="June">
+                            <td class="py-4 px-5 font-mono text-xs text-gray-500">2026-06-01</td>
+                            <td class="py-4 px-5 text-gray-600 text-xs">June</td>
+                            <td class="py-4 px-5 text-gray-900">John Doe</td>
+                            <td class="py-4 px-5"><span class="bg-emerald-50 text-emerald-700 text-xs px-2.5 py-1 rounded-full font-bold">Deposit</span></td>
+                            <td class="py-4 px-5 text-right text-emerald-600">+ RWF 100,000</td>
+                            <td class="py-4 px-5 text-center text-gray-400">0%</td>
+                            <td class="py-4 px-5 text-right font-mono text-gray-400">-</td>
+                            <td class="py-4 px-5 text-center"><span class="text-xs text-gray-400 font-semibold bg-gray-100 px-2 py-0.5 rounded"><i class="fa-solid fa-circle-check text-emerald-600 mr-1"></i>Settled</span></td>
+                        </tr>
+                        <!-- Standard Row 2 -->
+                        <tr class="ledger-row" data-month="June">
+                            <td class="py-4 px-5 font-mono text-xs text-gray-500">2026-06-05</td>
+                            <td class="py-4 px-5 text-gray-600 text-xs">June</td>
+                            <td class="py-4 px-5 text-gray-900">Jane Smith</td>
+                            <td class="py-4 px-5"><span class="bg-amber-50 text-amber-700 text-xs px-2.5 py-1 rounded-full font-bold">Loan Issued</span></td>
+                            <td class="py-4 px-5 text-right text-amber-600">- RWF 300,000</td>
+                            <td class="py-4 px-5 text-center text-amber-600 font-bold">5%</td>
+                            <td class="py-4 px-5 text-right text-gray-900 font-mono">RWF 315,000</td>
+                            <td class="py-4 px-5 text-center"><span class="text-xs text-amber-600 font-semibold bg-amber-50 px-2 py-0.5 rounded"><i class="fa-solid fa-spinner fa-spin mr-1"></i>Outstanding</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- FLOATING INTERACTIVE POPUP MODAL (Simulated Execution Environment) -->
+    <div id="actionModal" class="fixed inset-0 bg-gray-900/40 backdrop-blur-xs hidden flex items-center justify-center p-4 z-50">
+        <div class="bg-white w-full max-w-md rounded-2xl shadow-xl overflow-hidden animate-in fade-in zoom-in-95 duration-150">
+            <div class="emerald-theme p-4 text-white flex justify-between items-center">
+                <h5 class="font-bold text-md" id="modalTitle">Simulate Group Action</h5>
+                <button onclick="closeModal()" class="text-white hover:text-emerald-200 text-lg"><i class="fa-solid fa-circle-xmark"></i></button>
+            </div>
+            <form onsubmit="handleTransactionSubmit(event)" class="p-5 space-y-4 text-sm">
+                <input type="hidden" id="modalType">
+                <div>
+                    <label class="block text-xs font-semibold text-gray-500 mb-1">Select Member</label>
+                    <select id="txMember" required class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3 py-2.5 outline-none focus:border-[#114B3E]">
+                        <option value="John Doe">John Doe</option>
+                        <option value="Jane Smith">Jane Smith</option>
+                        <option value="Alice Umutoni">Alice Umutoni</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-gray-500 mb-1">Amount (RWF)</label>
+                    <input type="number" id="txAmount" required placeholder="Enter transaction volume" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3 py-2.5 outline-none focus:border-[#114B3E]">
+                </div>
+                <button type="submit" class="w-full emerald-theme text-white hover:opacity-95 font-bold py-3 rounded-xl tracking-wide shadow transition">Post Transaction to Digital Ledger</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- SCRIPT INFRASTRUCTURE FOR REAL-TIME MOCK COMPUTATION -->
+    <script>
+        function calculatePreview() {
+            const principal = parseFloat(document.getElementById('calcAmount').value) || 0;
+            const interest = principal * 0.05;
+            const total = principal + interest;
+            
+            document.getElementById('previewInterest').innerText = 'RWF ' + interest.toLocaleString();
+            document.getElementById('previewTotal').innerText = 'RWF ' + total.toLocaleString();
+        }
+
+        function filterLedger() {
+            const filterValue = document.getElementById('monthFilter').value;
+            const rows = document.querySelectorAll('.ledger-row');
+            
+            rows.forEach(row => {
+                if(filterValue === 'All' || row.getAttribute('data-month') === filterValue) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        }
+
+        function openModal(type) {
+            document.getElementById('modalType').value = type;
+            document.getElementById('modalTitle').innerText = type === 'deposit' ? 'Simulate Group Savings Deposit' : 'Simulate Custom Loan Issuance';
+            document.getElementById('actionModal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('actionModal').classList.add('hidden');
+        }
+
+        function handleTransactionSubmit(e) {
+            e.preventDefault();
+            const type = document.getElementById('modalType').value;
+            const member = document.getElementById('txMember').value;
+            const amount = parseFloat(document.getElementById('txAmount').value) || 0;
+            
+            const today = new Date();
+            const dateStr = today.toISOString().split('T')[0];
+            const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+            const currentMonth = monthNames[today.getMonth()];
+
+            const tableBody = document.getElementById('ledgerBody');
+            const tr = document.createElement('tr');
+            tr.className = "ledger-row border-b border-gray-100";
+            tr.setAttribute('data-month', currentMonth);
+
+            if (type === 'deposit') {
+                tr.innerHTML = `
+                    <td class="py-4 px-5 font-mono text-xs text-gray-500">${dateStr}</td>
+                    <td class="py-4 px-5 text-gray-600 text-xs">${currentMonth}</td>
+                    <td class="py-4 px-5 text-gray-900">${member}</td>
+                    <td class="py-4 px-5"><span class="bg-emerald-50 text-emerald-700 text-xs px-2.5 py-1 rounded-full font-bold">Deposit</span></td>
+                    <td class="py-4 px-5 text-right text-emerald-600">+ RWF ${amount.toLocaleString()}</td>
+                    <td class="py-4 px-5 text-center text-gray-400">0%</td>
+                    <td class="py-4 px-5 text-right font-mono text-gray-400">-</td>
+                    <td class="py-4 px-5 text-center"><span class="text-xs text-gray-400 font-semibold bg-gray-100 px-2 py-0.5 rounded"><i class="fa-solid fa-circle-check text-emerald-600 mr-1"></i>Settled</span></td>
+                `;
+            } else {
+                const interest = amount * 0.05;
+                const totalDue = amount + interest;
+                tr.innerHTML = `
+                    <td class="py-4 px-5 font-mono text-xs text-gray-500">${dateStr}</td>
+                    <td class="py-4 px-5 text-gray-600 text-xs">${currentMonth}</td>
+                    <td class="py-4 px-5 text-gray-900">${member}</td>
+                    <td class="py-4 px-5"><span class="bg-amber-50 text-amber-700 text-xs px-2.5 py-1 rounded-full font-bold">Loan Issued</span></td>
+                    <td class="py-4 px-5 text-right text-amber-600">- RWF ${amount.toLocaleString()}</td>
+                    <td class="py-4 px-5 text-center text-amber-600 font-bold">5%</td>
+                    <td class="py-4 px-5 text-right text-gray-900 font-mono">RWF ${totalDue.toLocaleString()}</td>
+                    <td class="py-4 px-5 text-center"><span class="text-xs text-amber-600 font-semibold bg-amber-50 px-2 py-0.5 rounded"><i class="fa-solid fa-spinner fa-spin mr-1"></i>Outstanding</span></td>
+                `;
+            }
+
+            tableBody.insertBefore(tr, tableBody.firstChild);
+            closeModal();
+            document.getElementById('txAmount').value = '';
+        }
+    </script>
+</body>
+</html>
